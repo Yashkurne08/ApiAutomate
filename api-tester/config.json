@@ -1,0 +1,82 @@
+{
+  "apiName": "Medical Records API",
+  "url": "http://localhost:3000/api/medical-records",
+  "method": "POST",
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "expectedStatus": {
+    "success": 201,
+    "validationError": 400
+  },
+  "basePayload": {
+    "patient": {
+      "firstName": "Rahul",
+      "lastName": "Sharma",
+      "demographics": {
+        "dateOfBirth": "1990-05-14",
+        "gender": "male",
+        "bloodGroup": "B+",
+        "maritalStatus": "married",
+        "nationality": "Indian",
+        "phone": "+91-9876543210",
+        "email": "rahul.sharma@example.com"
+      },
+      "address": {
+        "line1": "Flat 402, Green Residency",
+        "line2": "MG Road",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postalCode": "411001",
+        "country": "India"
+      }
+    },
+    "doctor": {
+      "firstName": "Anita",
+      "lastName": "Deshmukh",
+      "registrationNumber": "MH-MED-2015-45821",
+      "specialization": "Cardiology",
+      "demographics": {
+        "dateOfBirth": "1980-11-02",
+        "gender": "female",
+        "phone": "+91-9812345678",
+        "email": "dr.anita@hospital.com"
+      },
+      "address": {
+        "line1": "City Care Hospital",
+        "line2": "Baner Road",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "postalCode": "411045",
+        "country": "India"
+      }
+    },
+    "testsConducted": [
+      {
+        "testName": "ECG",
+        "testCode": "ECG-01",
+        "conductedOn": "2026-07-18T10:30:00Z",
+        "result": "Normal sinus rhythm",
+        "status": "completed",
+        "remarks": "No abnormalities detected"
+      }
+    ]
+  },
+  "fieldsToTest": [
+    {
+      "path": "patient.firstName",
+      "type": "text",
+      "rules": { "maxLength": 100, "required": true }
+    },
+    {
+      "path": "patient.lastName",
+      "type": "text",
+      "rules": { "maxLength": 200, "required": true }
+    },
+    {
+      "path": "patient.demographics.gender",
+      "type": "enum",
+      "rules": { "allowedValues": ["male", "female", "other"], "required": true }
+    }
+  ]
+}
